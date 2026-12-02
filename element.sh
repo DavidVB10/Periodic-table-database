@@ -20,9 +20,10 @@ then
 		exit
 	fi
 	# assing symbol and name
-	$PSQL "SELECT e.symbol, e.name, p.type, p.atomic_mass, p.melting_point_celsius, p.boiling_point_celsius \
-FROM elements AS e FULL JOIN properties AS p USING (atomic_number) WHERE atomic_number=$ATOMIC_NUMBER" | while IFS="|" \
-read ELEMENT_SYMBOL ELEMENT_NAME ELEMENT_TYPE ATOMIC_MASS MELTING_POINT BOILING_POINT
+	$PSQL "SELECT e.symbol, e.name, t.type, p.atomic_mass, p.melting_point_celsius, p.boiling_point_celsius \
+FROM types as t FULL JOIN properties as p USING (type_id) FULL JOIN elements as e USING (atomic_number) WHERE \
+atomic_number=$ATOMIC_NUMBER" | while IFS="|" read ELEMENT_SYMBOL ELEMENT_NAME ELEMENT_TYPE ATOMIC_MASS \
+MELTING_POINT BOILING_POINT
 	do
 		echo "The element with atomic number $ATOMIC_NUMBER is $ELEMENT_NAME ($ELEMENT_SYMBOL). It's a \
 $ELEMENT_TYPE, with a mass of $ATOMIC_MASS amu. $ELEMENT_NAME has a melting point of $MELTING_POINT \
@@ -40,9 +41,10 @@ then
 		exit
 	fi
 	# assing symbol and name
-	$PSQL "SELECT e.atomic_number, e.name, p.type, p.atomic_mass, p.melting_point_celsius, p.boiling_point_celsius \
-FROM elements AS e FULL JOIN properties AS p USING (atomic_number) WHERE symbol='$ELEMENT_SYMBOL'" | while IFS="|" \
-read ATOMIC_NUMBER ELEMENT_NAME ELEMENT_TYPE ATOMIC_MASS MELTING_POINT BOILING_POINT
+	$PSQL "SELECT e.atomic_number, e.name, t.type, p.atomic_mass, p.melting_point_celsius, p.boiling_point_celsius \
+FROM types as t FULL JOIN properties as p USING (type_id) FULL JOIN elements as e USING (atomic_number) WHERE \
+symbol='$ELEMENT_SYMBOL'" | while IFS="|" read ATOMIC_NUMBER ELEMENT_NAME ELEMENT_TYPE ATOMIC_MASS \
+MELTING_POINT BOILING_POINT
 	do
 		echo "The element with atomic number $ATOMIC_NUMBER is $ELEMENT_NAME ($ELEMENT_SYMBOL). It's a \
 $ELEMENT_TYPE, with a mass of $ATOMIC_MASS amu. $ELEMENT_NAME has a melting point of $MELTING_POINT \
@@ -60,9 +62,10 @@ then
 		exit
 	fi
 	# assing symbol and name
-	$PSQL "SELECT e.atomic_number, e.symbol, p.type, p.atomic_mass, p.melting_point_celsius, p.boiling_point_celsius \
-FROM elements AS e FULL JOIN properties AS p USING (atomic_number) WHERE name='$ELEMENT_NAME'" | while IFS="|" \
-read ATOMIC_NUMBER ELEMENT_SYMBOL ELEMENT_TYPE ATOMIC_MASS MELTING_POINT BOILING_POINT
+	$PSQL "SELECT e.atomic_number, e.symbol, t.type, p.atomic_mass, p.melting_point_celsius, p.boiling_point_celsius \
+FROM types as t FULL JOIN properties as p USING (type_id) FULL JOIN elements as e USING (atomic_number) WHERE \
+name='$ELEMENT_NAME'" | while IFS="|" read ATOMIC_NUMBER ELEMENT_SYMBOL ELEMENT_TYPE ATOMIC_MASS \
+MELTING_POINT BOILING_POINT
 	do
 		echo "The element with atomic number $ATOMIC_NUMBER is $ELEMENT_NAME ($ELEMENT_SYMBOL). It's a \
 $ELEMENT_TYPE, with a mass of $ATOMIC_MASS amu. $ELEMENT_NAME has a melting point of $MELTING_POINT \
