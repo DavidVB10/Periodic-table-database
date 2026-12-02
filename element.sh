@@ -19,7 +19,7 @@ then
 		echo "I could not find that element in the database."
 		exit
 	fi
-	# assing symbol and name
+	# asign symbol and name
 	$PSQL "SELECT e.symbol, e.name, t.type, p.atomic_mass, p.melting_point_celsius, p.boiling_point_celsius \
 FROM types as t FULL JOIN properties as p USING (type_id) FULL JOIN elements as e USING (atomic_number) WHERE \
 atomic_number=$ATOMIC_NUMBER" | while IFS="|" read ELEMENT_SYMBOL ELEMENT_NAME ELEMENT_TYPE ATOMIC_MASS \
@@ -40,7 +40,7 @@ then
 		echo "I could not find that element in the database."
 		exit
 	fi
-	# assing symbol and name
+	# asign atomic_number and symbol
 	$PSQL "SELECT e.atomic_number, e.name, t.type, p.atomic_mass, p.melting_point_celsius, p.boiling_point_celsius \
 FROM types as t FULL JOIN properties as p USING (type_id) FULL JOIN elements as e USING (atomic_number) WHERE \
 symbol='$ELEMENT_SYMBOL'" | while IFS="|" read ATOMIC_NUMBER ELEMENT_NAME ELEMENT_TYPE ATOMIC_MASS \
@@ -61,7 +61,7 @@ then
 		echo "I could not find that element in the database."
 		exit
 	fi
-	# assing symbol and name
+	# asign atomic_number and symbol
 	$PSQL "SELECT e.atomic_number, e.symbol, t.type, p.atomic_mass, p.melting_point_celsius, p.boiling_point_celsius \
 FROM types as t FULL JOIN properties as p USING (type_id) FULL JOIN elements as e USING (atomic_number) WHERE \
 name='$ELEMENT_NAME'" | while IFS="|" read ATOMIC_NUMBER ELEMENT_SYMBOL ELEMENT_TYPE ATOMIC_MASS \
